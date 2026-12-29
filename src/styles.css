@@ -1,0 +1,167 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0e11;
+  --chart: #000;
+  --text: #dce2e8;
+  --quiet: #9aa7b4;
+  --link: #6db3ff;
+  --alert: #ffb4a8;
+  --accent: #409cff;
+  --button: #11161b;
+  --border: #33414e;
+  --pressed: #17395e;
+  --band: #ffffff1c;
+  --band-edge: #ffffff80;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #eef1f4;
+  --chart: #fff;
+  --text: #1c2630;
+  --quiet: #51606e;
+  --link: #0b5cad;
+  --alert: #b3261e;
+  --accent: #1a6fd0;
+  --button: #fff;
+  --border: #b9c4cf;
+  --pressed: #cfe3fa;
+  --band: #1a6fd022;
+  --band-edge: #1c263090;
+}
+
+/* A swipe in a chart does not go back to the page before. */
+html { overscroll-behavior-x: none; }
+body { margin: 0; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 600px;
+  padding: 10px 14px;
+}
+main[data-dragging="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+h1 { margin: 0; font-size: 21px; }
+header p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
+.open { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+a { color: var(--link); }
+footer { color: var(--quiet); font-size: 13px; }
+.notice { margin: auto; padding: 20px; color: var(--quiet); text-align: center; }
+[role="alert"] { margin: 0; color: var(--alert); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+.controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.controls label { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 110px; margin: 0; accent-color: var(--accent); }
+input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+progress { width: 140px; accent-color: var(--accent); }
+button, .button {
+  position: relative;
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button[aria-pressed="true"] { border-color: var(--accent); background: var(--pressed); }
+.button:focus-within { outline: 2px solid var(--accent); }
+
+.viewer {
+  display: grid;
+  flex: 1;
+  grid-template: "cloud above" minmax(0, 1fr) "cloud values" 190px "section section" minmax(170px, 0.42fr) / minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 4px;
+  min-height: 0;
+}
+figure { position: relative; min-width: 0; min-height: 0; overflow: hidden; margin: 0; background: var(--chart); }
+figcaption { position: absolute; z-index: 1; top: 4px; left: 8px; font-weight: 600; pointer-events: none; text-shadow: 0 0 3px var(--chart), 0 0 3px var(--chart), 0 0 3px var(--chart); }
+.cloud { grid-area: cloud; touch-action: none; }
+.above { grid-area: above; touch-action: none; }
+.values { display: grid; grid-area: values; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; }
+.section { grid-area: section; touch-action: none; }
+.above figcaption { right: 8px; left: auto; }
+.section figcaption { left: 72px; }
+.chart { height: 100%; }
+.chart .pe-control canvas:focus { outline: none; }
+/* The dialogs of the charts have dark text, so they need the light colors of the browser. */
+dialog { color-scheme: light; }
+
+.map, .cut { position: relative; height: 100%; user-select: none; }
+.map svg { position: absolute; cursor: crosshair; touch-action: none; }
+.cut svg { position: absolute; pointer-events: none; overflow: visible; }
+.map line, .cut line { stroke: currentColor; }
+.cut circle { fill: currentColor; }
+.map .strip { opacity: 0.3; }
+.map .grip { opacity: 0; cursor: move; }
+.map .end { cursor: grab; }
+.map .end circle:first-child { opacity: 0; }
+.map .end circle:nth-child(2) { fill: currentColor; stroke: #fff; stroke-width: 1.5; }
+.map text, .cut text { font-size: 14px; fill: #fff; font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.map .mark { fill: #fff; stroke: #000; pointer-events: none; }
+
+.range { position: relative; min-width: 0; min-height: 0; }
+.band { position: absolute; box-sizing: border-box; border: 1px solid var(--band-edge); background: var(--band); cursor: grab; touch-action: none; }
+.band .colors { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; }
+.band .end { position: absolute; top: 0; bottom: 0; width: 12px; cursor: ew-resize; touch-action: none; }
+.band .end:nth-of-type(2) { left: -6px; }
+.band .end:nth-of-type(3) { right: -6px; }
+
+.classes { overflow: auto; margin: 0; padding: 6px 10px 6px 4px; list-style: none; font-size: 13px; line-height: 1.6; }
+.classes label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.classes input { margin: 0; accent-color: var(--accent); }
+.classes span { width: 10px; height: 10px; border-radius: 2px; }
+.classes small { margin-left: auto; padding-left: 8px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+article { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; font-size: 15px; }
+article h2 { margin: 28px 0 6px; font-size: 19px; }
+article p, article ul { margin: 0 0 10px; }
+article ul { padding-left: 22px; }
+
+@media screen and (max-width: 1000px) {
+  main { padding: 8px; }
+  .viewer { grid-template: "cloud cloud" minmax(0, 1.5fr) "above values" minmax(0, 1fr) "section section" minmax(130px, 0.6fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  .values { grid-template: minmax(0, 1fr) fit-content(50%) / minmax(0, 1fr); }
+  .classes { padding: 4px 8px; }
+}
+
+/* Phones: everything on one screen, so a finger never has to scroll across a chart. */
+@media screen and (max-width: 600px), screen and (max-height: 500px) {
+  html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+  main { min-height: 0; gap: 4px; padding: 5px 6px; font-size: 12px; }
+  h1 { font-size: 15px; }
+  header, header p { gap: 2px 10px; }
+  footer { overflow: hidden; font-size: 10px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+  .controls { gap: 4px 10px; }
+  .controls > div { gap: 4px; }
+  .controls input[type="range"] { width: 64px; }
+  .controls .name, .controls .width, article { display: none; }
+  button, .button { padding: 1px 7px; }
+  figcaption { top: 1px; font-size: 11px; }
+  .viewer { gap: 3px; }
+  .classes { font-size: 11px; line-height: 1.5; }
+  .classes small { padding-left: 4px; }
+}
+/* On its side: the 3D view on the left, map and section on the right. */
+@media screen and (max-height: 500px) {
+  .viewer { grid-template: "cloud above" minmax(0, 1fr) "cloud section" minmax(0, 1fr) / minmax(0, 1.3fr) minmax(0, 1fr); }
+  .values { display: none; }
+}
+
+/* On paper: the whole window on one page, see usePrint. */
+@page { size: landscape; margin: 8mm; }
+@media print {
+  :root { background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  article { display: none; }
+  main { background: var(--page); width: var(--print-width); height: var(--print-height); min-height: 0; zoom: var(--print-zoom); overflow: hidden; }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React LiDAR Viewer for LAS and LAZ Point Clouds, with Charts - ProEssentials</title>
+<meta name="description" content="React LiDAR viewer with charts: opens LAS and LAZ point clouds in the browser, 2.5 million points in 3D, map, cross section and height histogram on WebGPU.">
+<link rel="icon" href="./favicon.ico">
+</head>
+<body>
+<div id="root"></div>
+<article id="how">
+  <h2>A LiDAR viewer that runs in the browser</h2>
+  <p>
+    Open LAS or LAZ files with a click, or drop them on the page. Nothing is installed and nothing is sent, the files are read in a web worker on your own computer.
+    Several files open together, for example the tiles of one survey. Of a large survey the viewer shows up to 2.5 million points, spread evenly over all of them.
+  </p>
+  <p>
+    It begins with the Golden Gate Bridge, from the lidar survey of San Francisco in 2023 by the U.S. Geological Survey. The USGS offers such surveys for most of the United States, free, in the
+    <a href="https://apps.nationalmap.gov/lidar-explorer/">LidarExplorer</a>.
+  </p>
+  <h2>Cross section, map and measuring</h2>
+  <ul>
+    <li>Drag the line on the map, one of its ends, or draw a new line. The cross section shows all points beside this line at once, with their real heights.</li>
+    <li>Drag in the cross section to measure: distance across, height, and the direct way. From tower to tower you get about 1,280 meters, the main span of the bridge.</li>
+    <li>Color the points by height, intensity, class, echo, or by the colors of the photos when the file has them.</li>
+    <li>The band in the histogram decides which heights get the colors. The list beside it switches ground, vegetation, buildings, water and other classes on and off.</li>
+    <li>In 3D a drag turns the cloud, the mouse wheel zooms, and a drag with the shift key moves it. A double click lets it rotate, and a slider sets the size of the points.</li>
+  </ul>
+  <h2>LAS and LAZ</h2>
+  <p>
+    The viewer reads LAS 1.0 to 1.4 and LAZ. It takes the unit and the name of the coordinate system from the file, and leaves out points that are marked as noise or withheld.
+  </p>
+  <h2>How React is used</h2>
+  <p>
+    Four charts made with <code>proessentials-react</code> share one state: the line, the colors and the classes. The points themselves stay outside of React, in typed arrays.
+    The 3D view draws 2.5 million points with WebGPU and turns them at the speed of the screen.
+  </p>
+  <p>
+    <a href="https://gigasoft.com/react-chart-library">React chart library</a>,
+    <a href="https://www.npmjs.com/package/proessentials-react">npm install proessentials-react</a>,
+    <a href="https://gigasoft.com/react-3d-surface-chart-live-demo/">a React 3D surface chart with 1.8 million points</a>,
+    <a href="https://gigasoft.com/license">free for commercial use under USD 250,000 annual revenue</a>
+  </p>
+</article>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
